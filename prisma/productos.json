@@ -1,0 +1,732 @@
+[
+{
+"categoria": "Platos a la carta",
+"nombre": "Pollo A La Brassa 1/4",
+"precio": 44
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pollo A La Brassa 1/8",
+"precio": 30
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pollo A La Parrilla",
+"precio": 48
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pollo Salteado",
+"precio": 45
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Chorizo A La Parrilla",
+"precio": 45
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Milanesa De Pollo",
+"precio": 45
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Milanesa De Res",
+"precio": 50
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Chuleta De Cerdo",
+"precio": 50
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Bife",
+"precio": 75
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Lomo Salteado",
+"precio": 48
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pique Al Carbon",
+"precio": 160
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pique Llamita",
+"precio": 160
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Silpancho",
+"precio": 70
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Pique Macho Tradicional",
+"precio": 140
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Costilla Bbq",
+"precio": 55
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Planchita Entera 4 Personas",
+"precio": 380
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Parrilla Entera Para 4 Personas",
+"precio": 280
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Parrilla Personal",
+"precio": 135
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Biffe Chorizo",
+"precio": 85
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Parrilla Mi Llamita",
+"precio": 180
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Planchita Personal",
+"precio": 120
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Desayuno Yungueño",
+"precio": 30
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Charquekan",
+"precio": 80
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Alitas De Pollo - 4 Unidades",
+"precio": 39
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Alitas De Pollo - 8 Unidades",
+"precio": 55
+},
+{
+"categoria": "Platos a la carta",
+"nombre": "Alitas De Pollo - 12 Unidades",
+"precio": 80
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion De Yuca Frita",
+"precio": 17
+},
+{
+"categoria": "Porciones",
+"nombre": "Arroz Salteado-Chaufa-Blanco",
+"precio": 17
+},
+{
+"categoria": "Porciones",
+"nombre": "Papa Blanca 2 Unidades",
+"precio": 14
+},
+{
+"categoria": "Porciones",
+"nombre": "Papa Frita - Salteada",
+"precio": 17
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion De Tripa",
+"precio": 23
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion De  Ubre",
+"precio": 23
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion De Postre",
+"precio": 14
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion De Chorizo",
+"precio": 27
+},
+{
+"categoria": "Porciones",
+"nombre": "Porcion Chuleta De Cerdo",
+"precio": 20
+},
+{
+"categoria": "Porciones",
+"nombre": "Ensalada Mixta",
+"precio": 17
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Hamburguesas Urban",
+"precio": 45
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Mi Llamita Salchiburguer",
+"precio": 46
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Hamburguesas Bbq (Rodeo)",
+"precio": 50
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Hamburguesas Llamita",
+"precio": 50
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Hamburguesas Simple",
+"precio": 38
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Salchipapa Con Queso",
+"precio": 38
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Salchipapa Mi Llamita (Baby)",
+"precio": 42
+},
+{
+"categoria": "Hamburguesas y salchipapas",
+"nombre": "Hamburguesa Blue Cheese",
+"precio": 50
+},
+{
+"categoria": "Promo semanal",
+"nombre": "Pollo Canasta 2X1 + Personales",
+"precio": 48
+},
+{
+"categoria": "Promo semanal",
+"nombre": "Chuleta De Cerdo 2X1+ Personales",
+"precio": 68
+},
+{
+"categoria": "Promo semanal",
+"nombre": "Lomo Salteado 2X1 + Personales",
+"precio": 70
+},
+{
+"categoria": "Promo semanal",
+"nombre": "Promo Salchipapa 2 X 55 + Refresco",
+"precio": 55
+},
+{
+"categoria": "Promo semanal",
+"nombre": "12 Alitas + Salsa +Personales",
+"precio": 75
+},
+{
+"categoria": "Jugos",
+"nombre": "Jarra Entera",
+"precio": 37
+},
+{
+"categoria": "Jugos",
+"nombre": "Media Jarra",
+"precio": 29
+},
+{
+"categoria": "Jugos",
+"nombre": "Vaso",
+"precio": 17
+},
+{
+"categoria": "Jugos",
+"nombre": "Jarra Con Leche",
+"precio": 42
+},
+{
+"categoria": "Jugos",
+"nombre": "Media Jarra Con Leche",
+"precio": 31
+},
+{
+"categoria": "Jugos",
+"nombre": "Vaso Con Leche",
+"precio": 19
+},
+{
+"categoria": "Jugos",
+"nombre": "Jarra De 2 Frutas",
+"precio": 47
+},
+{
+"categoria": "Jugos",
+"nombre": "Media Jarra De 2 Frutas",
+"precio": 42
+},
+{
+"categoria": "Jugos",
+"nombre": "Vaso Con 2 Frutas  Leche",
+"precio": 22
+},
+{
+"categoria": "Bebidas",
+"nombre": "Cocacola 500Ml",
+"precio": 8
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Naranja 500Ml",
+"precio": 8
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Mandarina 500Ml",
+"precio": 8
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Papaya 500Ml",
+"precio": 8
+},
+{
+"categoria": "Bebidas",
+"nombre": "Sprite 500Ml",
+"precio": 8
+},
+{
+"categoria": "Bebidas",
+"nombre": "Cocacola 2L",
+"precio": 18
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Mandarina 2L",
+"precio": 18
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Papaya 2L",
+"precio": 18
+},
+{
+"categoria": "Bebidas",
+"nombre": "Fanta Naranja 2L",
+"precio": 18
+},
+{
+"categoria": "Bebidas",
+"nombre": "Sprite 2L",
+"precio": 18
+},
+{
+"categoria": "Bebidas",
+"nombre": "Agua  500 Ml",
+"precio": 6
+},
+{
+"categoria": "Bebidas",
+"nombre": "Agua 2 Lt",
+"precio": 12
+},
+{
+"categoria": "Bebidas",
+"nombre": "Shampan",
+"precio": 95
+},
+{
+"categoria": "Bebidas",
+"nombre": "Vino",
+"precio": 95
+},
+{
+"categoria": "Bebidas",
+"nombre": "Huari 2X60",
+"precio": 30
+},
+{
+"categoria": "Bebidas",
+"nombre": "Huari Unidad",
+"precio": 35
+},
+{
+"categoria": "Heladería",
+"nombre": "Cono Simple",
+"precio": 12
+},
+{
+"categoria": "Heladería",
+"nombre": "Cono Doble",
+"precio": 16
+},
+{
+"categoria": "Heladería",
+"nombre": "Cono Triple",
+"precio": 22
+},
+{
+"categoria": "Heladería",
+"nombre": "Bombom",
+"precio": 32
+},
+{
+"categoria": "Heladería",
+"nombre": "Brownie Con Helado",
+"precio": 30
+},
+{
+"categoria": "Heladería",
+"nombre": "Banana Splite",
+"precio": 40
+},
+{
+"categoria": "Heladería",
+"nombre": "Torta Con Helado",
+"precio": 34
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Unicornio",
+"precio": 48
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Shark",
+"precio": 48
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Morita",
+"precio": 48
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Sherk",
+"precio": 48
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Moccachino",
+"precio": 52
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Ice Ice",
+"precio": 48
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Ole Ole",
+"precio": 50
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Cumpleañera",
+"precio": 24
+},
+{
+"categoria": "Heladería",
+"nombre": "Copa Tropical",
+"precio": 52
+},
+{
+"categoria": "Heladería",
+"nombre": "Dona Rellena Con Helado",
+"precio": 36
+},
+{
+"categoria": "Heladería",
+"nombre": "Phanel A La Plancha",
+"precio": 22
+},
+{
+"categoria": "Heladería",
+"nombre": "Wafleado Express",
+"precio": 35
+},
+{
+"categoria": "Heladería",
+"nombre": "Wafleado Premium",
+"precio": 42
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake De Oreo",
+"precio": 44
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Princess",
+"precio": 44
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Olaf Olaf",
+"precio": 45
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Monaco",
+"precio": 44
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Baylis",
+"precio": 52
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Amarula",
+"precio": 52
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake De Wisky",
+"precio": 54
+},
+{
+"categoria": "Milkshakes",
+"nombre": "Milkshake Vodka",
+"precio": 54
+},
+{
+"categoria": "Pastelería",
+"nombre": "Croasan",
+"precio": 8.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Donas",
+"precio": 7
+},
+{
+"categoria": "Pastelería",
+"nombre": "Ecler",
+"precio": 11.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Profiterol",
+"precio": 11.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Empanadas",
+"precio": 9
+},
+{
+"categoria": "Pastelería",
+"nombre": "Brawnie",
+"precio": 12.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Opera",
+"precio": 12
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Limon",
+"precio": 12
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Frutilla",
+"precio": 12
+},
+{
+"categoria": "Pastelería",
+"nombre": "Porcion 3 Leches",
+"precio": 18
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Chocolate",
+"precio": 13.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Maracuya",
+"precio": 12
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Moca",
+"precio": 13.5
+},
+{
+"categoria": "Pastelería",
+"nombre": "Torta Entera 3 Leches",
+"precio": 220
+},
+{
+"categoria": "Pastelería",
+"nombre": "Torta Mediana 3 Leches",
+"precio": 175
+},
+{
+"categoria": "Pastelería",
+"nombre": "Salteñas",
+"precio": 8
+},
+{
+"categoria": "Pastelería",
+"nombre": "Pastel De Manjar",
+"precio": 13.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Croasan",
+"precio": 7.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Donas",
+"precio": 6
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Ecler",
+"precio": 9.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Profiterol",
+"precio": 9.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Opera",
+"precio": 10
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Limon",
+"precio": 10
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Frutilla",
+"precio": 10
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Braumi",
+"precio": 10.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Frutilla",
+"precio": 10
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Chocolate",
+"precio": 11.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Maracuya",
+"precio": 10
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Moca",
+"precio": 11.5
+},
+{
+"categoria": "Pastelería personal −20%",
+"nombre": "Pastel De Manjar",
+"precio": 11.5
+},
+{
+"categoria": "Cafetería",
+"nombre": "Te Helado Media Jarra",
+"precio": 24
+},
+{
+"categoria": "Cafetería",
+"nombre": "Café Destilado",
+"precio": 12
+},
+{
+"categoria": "Cafetería",
+"nombre": "Café Con Leche",
+"precio": 12
+},
+{
+"categoria": "Cafetería",
+"nombre": "Capuchino",
+"precio": 18
+},
+{
+"categoria": "Cafetería",
+"nombre": "Mocachino",
+"precio": 18
+},
+{
+"categoria": "Cafetería",
+"nombre": "Café Irlandes",
+"precio": 24
+},
+{
+"categoria": "Cafetería",
+"nombre": "Te Helado  Jarra",
+"precio": 35
+},
+{
+"categoria": "Cafetería",
+"nombre": "Te Helado  Vaso",
+"precio": 15
+},
+{
+"categoria": "Cafetería",
+"nombre": "Infusiones",
+"precio": 12
+},
+{
+"categoria": "Cafetería",
+"nombre": "Leche Caliente",
+"precio": 14
+},
+{
+"categoria": "Cafetería",
+"nombre": "Chocolate Con Leche",
+"precio": 16
+},
+{
+"categoria": "Cafetería",
+"nombre": "Chocolate",
+"precio": 12
+},
+{
+"categoria": "Cafetería",
+"nombre": "Submarino",
+"precio": 18
+},
+{
+"categoria": "Cafetería",
+"nombre": "Te Con Limon",
+"precio": 12
+}
+]
