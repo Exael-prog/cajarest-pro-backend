@@ -13,6 +13,12 @@ const usuarios = [
   ["contadora", "Contadora", "CONTADORA"], ["secretaria", "Secretaria", "SECRETARIA"], ["gerente", "Gerente General", "GERENTE"],
 ];
 
+const turnos = ["MAÑANA", "TARDE", "NOCHE"];
+const denominaciones = [[200, "BILLETE"], [100, "BILLETE"], [50, "BILLETE"], [20, "BILLETE"], [10, "BILLETE"], [5, "MONEDA"], [2, "MONEDA"], [1, "MONEDA"], [0.5, "MONEDA"], [0.2, "MONEDA"], [0.1, "MONEDA"]];
+for (const nombre of turnos) await prisma.turno.upsert({ where: { nombre }, update: {}, create: { nombre } });
+for (const [valor, tipo] of denominaciones) await prisma.denominacion.upsert({ where: { valor }, update: {}, create: { valor, tipo } });
+for (const nombre of ["PASAJES", "GASTOS OPERATIVOS"]) await prisma.tipoGasto.upsert({ where: { nombre }, update: {}, create: { nombre } });
+
 const sucursal = await prisma.sucursal.upsert({ where: { nombre: "8 Mi Llamita" }, update: {}, create: { nombre: "8 Mi Llamita" } });
 for (const [nombre, puedeEditar] of roles)
   await prisma.rol.upsert({ where: { nombre }, update: { puedeEditar }, create: { nombre, puedeEditar } });

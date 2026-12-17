@@ -33,3 +33,16 @@ npm run dev
 Prueba: `GET http://localhost:3000/api/health`.
 
 Usuarios demo (clave `Caja2026*`): abiel.portugal (CAJERO), encargado, contadora, secretaria, gerente.
+
+## Publicación
+**Vercel:** importar el repositorio, definir las variables `DATABASE_URL` (cadena *pooled* de Neon), `JWT_SECRET` y `CORS_ORIGIN` (URL del frontend) y desplegar. Probar `https://TU-APP.vercel.app/api/health`.
+**Render (alternativa):** Web Service con Build `npm install`, Start `npm start` y las mismas variables.
+
+## Base de datos normalizada (3FN)
+Catálogos separados: `Turno`, `Denominacion`, `Banco`, `TipoGasto`, `Categoria`. Subtipos de comanda en `ConsumoPersonal` y `Cortesia`. El resultado del cierre se guarda en `CierreCaja` y el fondo inicial se calcula desde el arqueo de apertura.
+
+### Actualizar la base si ya tenía el esquema anterior
+```bash
+npx prisma db push --config prisma7.config.js --force-reset   # BORRA todos los datos de la base
+npm run seed
+```

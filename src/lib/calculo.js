@@ -5,7 +5,7 @@ const redondear = (v) => Math.round(v * 100) / 100;
 
 // Misma lógica de la planilla Excel: ventas (VENTA + PERSONAL) − tarjeta − QR − gastos + fondo
 export async function resumenJornada(jornadaId) {
-  const jornada = await prisma.jornadaCaja.findUnique({ where: { id: jornadaId } });
+  const jornada = await prisma.jornadaCaja.findUnique({ where: { id: jornadaId }, include: { cierre: true } });
   if (!jornada) return null;
   const detalles = await prisma.detalleComanda.findMany({
     where: { comanda: { jornadaId, tipo: { in: ["VENTA", "PERSONAL"] } } },
@@ -22,14 +22,17 @@ export async function resumenJornada(jornadaId) {
   const pagos = await prisma.pagoDigital.groupBy({ by: ["medio"], where: { jornadaId }, _sum: { monto: true } });
   const sumaPago = (m) => n(pagos.find((p) => p.medio === m)?._sum.monto);
   const gastos = await prisma.gasto.aggregate({ where: { jornadaId }, _sum: { monto: true } });
+  // El fondo inicial no se guarda: se calcula desde el arqueo de apertura (evita datos duplicados)
+  const apertura = await prisma.arqueoDetalle.findMany({ where: { jornadaId, momento: "APERTURA" }, include: { denominacion: true } });
+  const fondo = redondear(apertura.reduce((t, a) => t + n(a.denominacion.valor) * a.cantidad, 0));
   const tarjeta = sumaPago("TARJETA"), qr = sumaPago("QR"), gastosTotal = n(gastos._sum.monto);
-  const fondo = n(jornada.fondoInicial);
   const efectivoEsperado = redondear(totalVentas - tarjeta - qr - gastosTotal + fondo);
+  const c = jornada.cierre;
   return {
     jornadaId, estado: jornada.estado, totalVentas: redondear(totalVentas), porCategoria,
     tarjeta, qr, gastos: gastosTotal, fondoInicial: fondo, efectivoEsperado,
-    efectivoContado: jornada.efectivoContado === null ? null : n(jornada.efectivoContado),
-    diferencia: jornada.diferencia === null ? null : n(jornada.diferencia),
+    efectivoContado: c ? n(c.efectivoContado) : null,
+    diferencia: c ? n(c.diferencia) : null,
   };
 }
 

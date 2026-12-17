@@ -10,24 +10,29 @@ enum EstadoJornada {
   ABIERTA
   CERRADA
 }
+
 enum TipoComanda {
   VENTA
   PERSONAL
   CORTESIA
 }
+
 enum MedioPago {
   QR
   TARJETA
 }
+
 enum TipoEfectivo {
   BILLETE
   MONEDA
 }
+
 enum MomentoArqueo {
   APERTURA
   CIERRE
 }
 
+// ---------- Catálogos y seguridad ----------
 model Sucursal {
   id       Int           @id @default(autoincrement())
   nombre   String        @unique
@@ -53,7 +58,7 @@ model Usuario {
   sucursalId   Int
   sucursal     Sucursal      @relation(fields: [sucursalId], references: [id])
   jornadas     JornadaCaja[]
-  autorizadas  Comanda[]     @relation("Autoriza")
+  cortesias    Cortesia[]
   auditorias   Auditoria[]
 }
 
@@ -75,42 +80,103 @@ model Producto {
   @@unique([categoriaId, nombre])
 }
 
-model JornadaCaja {
-  id               Int            @id @default(autoincrement())
-  fecha            DateTime       @db.Date
-  turno            String
-  estado           EstadoJornada  @default(ABIERTA)
-  cajeroId         Int
-  cajero           Usuario        @relation(fields: [cajeroId], references: [id])
-  sucursalId       Int
-  sucursal         Sucursal       @relation(fields: [sucursalId], references: [id])
-  fondoInicial     Decimal        @default(0) @db.Decimal(12, 2)
-  abiertaEn        DateTime       @default(now())
-  cerradaEn        DateTime?
-  totalVentas      Decimal?       @db.Decimal(12, 2)
-  efectivoEsperado Decimal?       @db.Decimal(12, 2)
-  efectivoContado  Decimal?       @db.Decimal(12, 2)
-  diferencia       Decimal?       @db.Decimal(12, 2)
-  comandas         Comanda[]
-  pagos            PagoDigital[]
-  arqueos          ArqueoDetalle[]
-  gastos           Gasto[]
+model Turno {
+  id       Int           @id @default(autoincrement())
+  nombre   String        @unique
+  jornadas JornadaCaja[]
+}
 
-  @@unique([cajeroId, fecha, turno])
+model Denominacion {
+  id      Int             @id @default(autoincrement())
+  valor   Decimal         @unique @db.Decimal(6, 2)
+  tipo    TipoEfectivo
+  arqueos ArqueoDetalle[]
+}
+
+model Banco {
+  id     Int           @id @default(autoincrement())
+  nombre String        @unique
+  pagos  PagoDigital[]
+}
+
+model TipoGasto {
+  id     Int     @id @default(autoincrement())
+  nombre String  @unique
+  gastos Gasto[]
+}
+
+// ---------- Operación diaria ----------
+model JornadaCaja {
+  id         Int             @id @default(autoincrement())
+  fecha      DateTime        @db.Date
+  turnoId    Int
+  turno      Turno           @relation(fields: [turnoId], references: [id])
+  estado     EstadoJornada   @default(ABIERTA)
+  cajeroId   Int
+  cajero     Usuario         @relation(fields: [cajeroId], references: [id])
+  sucursalId Int
+  sucursal   Sucursal        @relation(fields: [sucursalId], references: [id])
+  abiertaEn  DateTime        @default(now())
+  comandas   Comanda[]
+  pagos      PagoDigital[]
+  arqueos    ArqueoDetalle[]
+  gastos     Gasto[]
+  cierre     CierreCaja?
+
+  @@unique([cajeroId, fecha, turnoId])
+}
+
+// Resultado del cierre: se guarda como registro histórico (no cambia si luego cambian los precios)
+model CierreCaja {
+  id               Int         @id @default(autoincrement())
+  jornadaId        Int         @unique
+  jornada          JornadaCaja @relation(fields: [jornadaId], references: [id])
+  cerradaEn        DateTime    @default(now())
+  totalVentas      Decimal     @db.Decimal(12, 2)
+  efectivoEsperado Decimal     @db.Decimal(12, 2)
+  efectivoContado  Decimal     @db.Decimal(12, 2)
+  diferencia       Decimal     @db.Decimal(12, 2)
+}
+
+model ArqueoDetalle {
+  id             Int           @id @default(autoincrement())
+  jornadaId      Int
+  jornada        JornadaCaja   @relation(fields: [jornadaId], references: [id])
+  denominacionId Int
+  denominacion   Denominacion  @relation(fields: [denominacionId], references: [id])
+  cantidad       Int
+  momento        MomentoArqueo
+
+  @@unique([jornadaId, denominacionId, momento])
 }
 
 model Comanda {
-  id              Int              @id @default(autoincrement())
-  numero          Int
-  jornadaId       Int
-  jornada         JornadaCaja      @relation(fields: [jornadaId], references: [id])
-  tipo            TipoComanda      @default(VENTA)
-  mesa            String?
-  nombrePersonal  String?
-  autorizadoPorId Int?
-  autorizadoPor   Usuario?         @relation("Autoriza", fields: [autorizadoPorId], references: [id])
-  detalles        DetalleComanda[]
-  pagos           PagoDigital[]
+  id        Int              @id @default(autoincrement())
+  numero    Int
+  jornadaId Int
+  jornada   JornadaCaja      @relation(fields: [jornadaId], references: [id])
+  tipo      TipoComanda      @default(VENTA)
+  mesa      String?
+  detalles  DetalleComanda[]
+  pagos     PagoDigital[]
+  personal  ConsumoPersonal?
+  cortesia  Cortesia?
+}
+
+// Datos exclusivos de cada subtipo de comanda (evita columnas que solo aplican a veces)
+model ConsumoPersonal {
+  id             Int     @id @default(autoincrement())
+  comandaId      Int     @unique
+  comanda        Comanda @relation(fields: [comandaId], references: [id], onDelete: Cascade)
+  nombrePersonal String
+}
+
+model Cortesia {
+  id              Int     @id @default(autoincrement())
+  comandaId       Int     @unique
+  comanda         Comanda @relation(fields: [comandaId], references: [id], onDelete: Cascade)
+  autorizadoPorId Int
+  autorizadoPor   Usuario @relation(fields: [autorizadoPorId], references: [id])
 }
 
 model DetalleComanda {
@@ -131,38 +197,30 @@ model PagoDigital {
   comanda    Comanda?    @relation(fields: [comandaId], references: [id])
   medio      MedioPago
   cliente    String?
-  banco      String?
+  bancoId    Int?
+  banco      Banco?      @relation(fields: [bancoId], references: [id])
   monto      Decimal     @db.Decimal(12, 2)
   referencia String?
   factura    String?
   creadoEn   DateTime    @default(now())
 }
 
-model ArqueoDetalle {
-  id           Int           @id @default(autoincrement())
-  jornadaId    Int
-  jornada      JornadaCaja   @relation(fields: [jornadaId], references: [id])
-  tipo         TipoEfectivo
-  denominacion Decimal       @db.Decimal(6, 2)
-  cantidad     Int
-  momento      MomentoArqueo
-}
-
 model Gasto {
-  id        Int         @id @default(autoincrement())
-  jornadaId Int
-  jornada   JornadaCaja @relation(fields: [jornadaId], references: [id])
-  concepto  String
-  monto     Decimal     @db.Decimal(12, 2)
+  id          Int         @id @default(autoincrement())
+  jornadaId   Int
+  jornada     JornadaCaja @relation(fields: [jornadaId], references: [id])
+  tipoGastoId Int
+  tipoGasto   TipoGasto   @relation(fields: [tipoGastoId], references: [id])
+  monto       Decimal     @db.Decimal(12, 2)
 }
 
 model Auditoria {
-  id         Int      @id @default(autoincrement())
-  usuarioId  Int
-  usuario    Usuario  @relation(fields: [usuarioId], references: [id])
-  accion     String
-  entidad    String
-  entidadId  Int?
-  detalle    String?
-  fechaHora  DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  accion    String
+  entidad   String
+  entidadId Int?
+  detalle   String?
+  fechaHora DateTime @default(now())
 }

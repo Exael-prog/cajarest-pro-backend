@@ -4,10 +4,10 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "postinstall": "prisma generate",
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
-    "seed": "node prisma/seed.js"
+    "seed": "node prisma/seed.js",
+    "postinstall": "prisma generate --config prisma7.config.js"
   },
   "keywords": [],
   "author": "",
